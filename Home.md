@@ -16,10 +16,10 @@ suite = context.get_expectation_suite(expectation_suite_name)
 suite.expectations = []
 
 batch_kwargs = {
-    "bigquery_temp_table": "gcp-hopper-ua-research.ua_qa.ge_tmp_f407ac34",
-    "data_asset_name": "ua_daily_spend",
-    "datasource": "ua_spend_daily_validation_local",
-    "query": "with total_data as (select date, channel, cost from gcp-hopper-etldata-production.warehouse.ua_spend_by_day where date = '2022-01-31')SELECT date, channel, sum(cost) as total_cost FROM total_data group by 1, 2 order by total_cost desc",
+    "bigquery_temp_table": "demo.ua_qa.ge_tmp_f407ac34",
+    "data_asset_name": "demo_spend",
+    "datasource": "demo",
+    "query": "demo",
 }
 batch = context.get_batch(batch_kwargs, suite)
 batch.head()
